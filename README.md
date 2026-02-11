@@ -1,17 +1,62 @@
 # Inventory Management System
 
-## Overview
-This document serves as the foundational documentation for the Inventory Management System. It provides an overview of the system, its components, and instructions for setting it up and running.
+A Python-based inventory management system that runs as a command-line application and persists data in SQLite.
 
-## Installation
-1. Clone the repository: `git clone <repo_url>`
-2. Install required packages: `pip install -r requirements.txt`
+## Features
+- Add products with SKU, name, category, price, quantity, and reorder level.
+- List all products in a tabular output.
+- Record stock movements:
+  - `IN` for replenishment
+  - `OUT` for sales/consumption
+- Prevent outbound movements that would result in negative stock.
+- View inventory metrics and recent stock movement history.
+- Delete products by SKU.
 
-## Directory Structure
-- `config/`: Configuration files
-- `database/`: Database schema
-- `backend/`: Backend application code
-- `frontend/`: Frontend application code
-- `utils/`: Utility functions and classes
-- `tests/`: Test scripts
-- `docs/`: Documentation files
+## Requirements
+- Python 3.10+
+- `pytest` for running tests
+
+## Setup
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+## Usage
+
+### Add a product
+```bash
+python inventory_system.py add --sku SKU-101 --name "Laptop" --category "Electronics" --price 1099.99 --quantity 15 --reorder 5
+```
+
+### List products
+```bash
+python inventory_system.py list
+```
+
+### Move stock in/out
+```bash
+python inventory_system.py move --sku SKU-101 --type OUT --quantity 2 --note "Order #SO-9921"
+python inventory_system.py move --sku SKU-101 --type IN --quantity 10 --note "Restock"
+```
+
+### Report metrics and movement history
+```bash
+python inventory_system.py report
+```
+
+### Delete a product
+```bash
+python inventory_system.py delete --sku SKU-101
+```
+
+## Testing
+```bash
+pytest
+```
+
+## File Structure
+- `inventory_system.py` — core inventory logic and CLI commands.
+- `tests/test_inventory_system.py` — automated tests for business rules.
+- `inventory.db` — SQLite database file created at runtime.
